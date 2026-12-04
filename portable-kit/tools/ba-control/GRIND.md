@@ -4,7 +4,13 @@
 
 实战读数是倒计时、当前 HP 和剩余血条数。原生报告的 GroggyPoint 是仿真内部的 Boss 黄条，只参与仿真诊断和多队续战交接。依赖黄条的检查点留在原生报告里。
 
-## 复用 handoff 推理
+## 下载已编译的 HUD 读取器
+
+同仓库的 `offline-20261204` Release 提供 `desktop-all.jar` 和四个 HP 权重。JAR 已编译血量加载和推理代码，适用于 `com.jackatls.bavideototext.AxisHudReader`。放到 `tools\handoff-desktop\desktop-all.jar` 后，在 `readerCommand` 使用这份 JAR 的路径，保留原有 `models`、`native`、数据目录和界面 profile 参数。 [下载 JAR](https://github.com/jackatls/ba-offline-simulator/releases/download/offline-20261204/desktop-all.jar) · [下载 HP 权重](https://github.com/jackatls/ba-offline-simulator/releases/download/offline-20261204/BA-Handoff-HUD-v3-Models.zip)
+
+在已校准的黑影录像帧上，读取器同帧返回了 `51,461,000 HP` 和 `258 条`，与画面一致。Windows 自动点击和循环重开仍需在实际布局验证。使用旧版角色图库时，录像转轴继续调用与图库配套的原 JAR。
+
+## 从源码构建 HUD 读取器
 
 固定版本为 Windows Desktop 分支的 8d272207bdd7741517179fedfbe9164cc34605b2。左侧精确 HP 用 HpCurrentV3Decoder，右侧剩余条数用 HpBarCountDecoder，非战斗过滤用 r54d 模型的卡槽、计时区和滚动时序。视频导入保留独立右侧读数、原始证据帧和置信度。在线短窗口与视频全片后处理使用同组模型，实时精度需要单独用真实录制验收。
 
