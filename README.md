@@ -12,7 +12,9 @@ Windows x64 原生仿真包位于本私有仓库的 **`offline-20261204` Release
 
 同一个 Release 的 **Assets** 里提供 `BA-Handoff-HUD-v3-Models.zip`（约 6.3 MB），包含左侧精确 HP 和右侧剩余血条数识别用的四个权重，以及逐文件校验清单。解压后，把 `models/hud_v1/` 合并到 Handoff 运行目录的同名路径，保留原有计时模型及其他文件。 [下载 HUD 模型包](https://github.com/jackatls/ba-offline-simulator/releases/download/offline-20261204/BA-Handoff-HUD-v3-Models.zip)
 
-客户端循环凹分还需要启用 HP、包含 `AxisHudReader` 的 Handoff JAR，以及匹配实际画面的模板。详见 [客户端凹分说明](portable-kit/tools/ba-control/GRIND.md)。
+同一个 Release 也提供启用 HP、包含 `AxisHudReader` 的 `desktop-all.jar`（约 28 MB）。把它放到 `tools\handoff-desktop\desktop-all.jar`，将实战凹分配置的 `readerCommand` classpath 指向它。实战仍需匹配实际窗口布局的模板。 [下载实战 HUD JAR](https://github.com/jackatls/ba-offline-simulator/releases/download/offline-20261204/desktop-all.jar) · [客户端凹分说明](portable-kit/tools/ba-control/GRIND.md)
+
+若现有视频转轴使用较早的 Handoff 模型包，请继续用原本的 `app.jar` 启动视频识别。本次 JAR 的 `WindowsCli` 需要固定版本对应的角色图库。
 
 ## 在 Windows 运行
 
